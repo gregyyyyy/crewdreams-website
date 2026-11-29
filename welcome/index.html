@@ -8,7 +8,7 @@
 <title>CrewDreams – 3 months free</title>
 <meta property="og:title" content="CrewDreams – 3 months free">
 <meta property="og:image" content="https://crewdreams.com/assets/og.png">
-<!-- Business-card QR code (crewdreams.com/card). Not linked anywhere on the website.
+<!-- Business-card QR code (crewdreams.com/welcome). Not linked anywhere on the website.
      Same page for all three crew apps (CrewLoops, CrewJournal, CrewDreams): first this "3 months free" screen, then the store.
      OFFER: App Store offer code link (CREWCARD); empty = no code, the button opens the App Store page.
      To change or end the offer, only change OFFER here; the printed cards keep working. -->
@@ -42,7 +42,7 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
 (function () {
   var OFFER = "https://apps.apple.com/redeem?ctx=offercodes&id=6829012360&code=CREWCARD";
   var APP_STORE = "https://apps.apple.com/app/id6829012360";
-  var PLAY_STORE = "";    // once live on Google Play
+  var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.crewdreams.app";
   var SITE = 'https://crewdreams.com/';
   var TEXT = {"en": {"lead": "CrewDreams Pro is yours for 3 months: a sleep plan for every trip.", "b": ["Built from your roster", "Sleep and inflight rest, planned for you", "Private, no account needed"], "cta": "Activate 3 months free", "note": "Apple then shows the offer, just confirm it. For new subscribers. After 3 months the subscription continues unless you cancel, anytime in your Apple ID settings."}, "de": {"lead": "CrewDreams Pro gehört 3 Monate dir: ein Schlafplan für jede Rotation.", "b": ["Aus deinem Dienstplan erstellt", "Schlaf und Inflight-Rest für dich geplant", "Privat, ohne Konto"], "cta": "3 Monate gratis aktivieren", "note": "Apple zeigt dann das Angebot, einfach bestätigen. Für neue Abonnent:innen. Nach 3 Monaten läuft das Abo weiter, außer du kündigst – jederzeit in den Einstellungen deiner Apple-ID."}};
   var ua = navigator.userAgent || '';
@@ -50,8 +50,12 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   var android = /Android/i.test(ua);
   var de = /^de\b/i.test(navigator.language || '');
   var t = TEXT[de ? 'de' : 'en'];
+  // The 3-month code only exists in the App Store; on Android the normal free start applies.
+  var ANDROID = {"en": {"title": "1 month free", "lead": "Get CrewDreams on Google Play. Your first month is free, no card needed.", "cta": "Get it on Google Play"}, "de": {"title": "1 Monat gratis", "lead": "Lade CrewDreams bei Google Play. Dein erster Monat ist gratis, ohne Karte.", "cta": "Bei Google Play laden"}};
+  if (android) { var x = ANDROID[de ? 'de' : 'en']; t = { lead: x.lead, b: t.b, cta: x.cta, title: x.title }; }
   if (de) { document.documentElement.lang = 'de'; document.title = 'CrewDreams – 3 Monate gratis';
     document.getElementById('eyebrow').textContent = 'Willkommen bei CrewDreams'; document.getElementById('title').textContent = '3 Monate gratis'; }
+  if (t.title) { document.getElementById('title').textContent = t.title; document.title = document.title.replace(/–.*/, '– ' + t.title); }
   document.getElementById('lead').textContent = t.lead;
   document.getElementById('list').innerHTML = t.b.map(function (x) { return '<li><b>✓</b><span></span></li>'; }).join('');
   [].forEach.call(document.querySelectorAll('#list span'), function (s, i) { s.textContent = t.b[i]; });
