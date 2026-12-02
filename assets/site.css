@@ -98,12 +98,25 @@ h2 { font: 800 clamp(30px, 4vw, 44px)/1.08 var(--display); letter-spacing: -.03e
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 .legend { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .legend li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; background: var(--surface); border-radius: 18px; padding: 16px; color: var(--ink2); font-size: 16px; }
-.legend .pos { width: 32px; height: 32px; border-radius: 10px; font-size: 15px; }
+.legend .pos { width: 36px; height: 36px; border-radius: 11px; font-size: 15px; }
+.legend .pos svg { width: 20px; height: 20px; }
 .legend b { color: var(--ink); display: block; }
 
-.privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 40em; }
-.privacy li { padding-left: 26px; position: relative; color: var(--ink2); }
-.privacy li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.privacy .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 32px; }
+.privacy .phead { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.privacy .phead > i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--accent-soft); color: var(--accent); }
+.privacy .phead svg { width: 24px; height: 24px; }
+.privacy h2 { margin: 0; }
+.privacy ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+.privacy li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--ink2); }
+.privacy li > i { color: #6fe0a8; margin-top: .22em; }
+.privacy li svg { width: 18px; height: 18px; display: block; }
+@media (max-width: 760px) { .privacy ul { grid-template-columns: 1fr; } .privacy .panel { padding: 22px 20px; } .privacy .phead > i { width: 40px; height: 40px; border-radius: 12px; } }
+.closing { text-align: center; }
+.closing h2, .closing .intro { margin-left: auto; margin-right: auto; }
+.closing .intro { margin-bottom: 26px; }
+.closing .cta { justify-content: center; }
+@media (max-width: 560px) { .cta .badge { flex: 1 1 100%; justify-content: center; } }
 
 footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
@@ -147,11 +160,12 @@ footer .family b.cj { color: #F2B13C; }
 
 /* Sleep plan in the phone, as in the app: time, length, tip text */
 .plan { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
-.plan > li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; position: relative; }
-.plan > li > i { width: 12px; height: 12px; border-radius: 50%; margin-top: 15px; background: var(--accent); position: relative; z-index: 1; }
-.plan > li:not(:last-child)::before { content: ""; position: absolute; left: 5px; top: 27px; bottom: -15px; width: 2px; background: var(--line); }
+.plan > li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; position: relative; }
+.plan > li > i { width: 22px; height: 22px; border-radius: 50%; margin-top: 10px; background: var(--accent); color: var(--accent-ink); position: relative; z-index: 1; display: grid; place-items: center; }
+.plan > li > i svg { width: 12px; height: 12px; stroke-width: 2.4; }
+.plan > li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 32px; bottom: -10px; width: 2px; background: var(--line); }
 .plan .rest > i { background: var(--x); } .plan .nap > i { background: var(--v); }
-.plan .tip > i { width: 8px; height: 8px; margin: 18px 2px 0; background: transparent; border: 2px solid var(--muted); }
+.plan .tip > i { width: 20px; height: 20px; margin: 8px 1px 0; background: var(--bg); border: 1.5px solid var(--line); color: var(--muted); }
 .plan > li > div { background: var(--surface); border-radius: 16px; padding: 9px 12px 10px; margin-bottom: 8px; min-width: 0; }
 .plan .tip > div { background: transparent; padding: 6px 4px 6px; }
 .plan .m { display: flex; justify-content: space-between; gap: 8px; }
