@@ -1,3 +1,7 @@
 User-agent: *
 Disallow: /app-preview/
 Disallow: /media/
+Disallow: /review/
+Disallow: /store-assets/
+
+Sitemap: https://crewdreams.com/sitemap.xml
