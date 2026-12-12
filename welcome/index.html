@@ -16,6 +16,7 @@
 @font-face{font-family:Disp;font-weight:600;src:url(/assets/sora-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Disp;font-weight:700;src:url(/assets/sora-latin-700-normal.woff2) format('woff2')}
 :root{--bg:#0D0F22;--ink:#ECEAFF;--muted:#B7B5D6;--accent:#A596FF}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px calc(32px + env(safe-area-inset-bottom));text-align:center;
   background:radial-gradient(60% 45% at 50% 30%, rgba(53,44,134,.75), transparent)}
@@ -59,7 +60,7 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   // Android: the App Store offer link does not exist on Google Play. With PLAY_CODE set (custom promo code in the
   // Play Console, 3-month free trial, new subscribers only) the page shows the code and how to redeem it in the app.
   var PLAY_CODE = "CREWCARD";
-  var ANDROID = {"en": {"lead": "Your gift: CrewDreams Pro free for 3 months. Redeem the code below when you subscribe.", "steps": ["Get CrewDreams from Google Play.", "In the app tap “Get CrewDreams Pro” and choose a plan.", "In the Google Play window tap the payment method, then “Redeem code”, and enter the code."], "cta": "Get it on Google Play", "copy": "Copy", "copied": "Copied", "note": "For new subscribers. After 3 months the subscription continues unless you cancel, anytime in the Play Store under Subscriptions."}, "de": {"lead": "Dein Geschenk: CrewDreams Pro 3 Monate gratis. Den Code unten löst du beim Abschließen ein.", "steps": ["CrewDreams bei Google Play laden.", "In der App auf „CrewDreams Pro holen“ tippen und ein Abo wählen.", "Im Google-Play-Fenster auf die Zahlungsart tippen, dann „Code einlösen“ und den Code eingeben."], "cta": "Bei Google Play laden", "copy": "Kopieren", "copied": "Kopiert", "note": "Für neue Abonnent:innen. Nach 3 Monaten läuft das Abo weiter, außer du kündigst – jederzeit im Play Store unter Abos."}};
+  var ANDROID = {"en": {"lead": "CrewDreams Pro is yours for 3 months – with this code:", "steps": ["Get the app from Google Play", "In the app, choose “Get CrewDreams Pro”", "When paying: payment method › “Redeem code”"], "cta": "Get it on Google Play", "copy": "Copy", "copied": "Copied", "note": "For new subscribers. After 3 months the subscription continues unless you cancel, anytime in the Play Store under Subscriptions."}, "de": {"lead": "CrewDreams Pro gehört 3 Monate dir – mit diesem Code:", "steps": ["App bei Google Play laden", "In der App „CrewDreams Pro holen“ wählen", "Beim Bezahlen: Zahlungsart › „Code einlösen“"], "cta": "Bei Google Play laden", "copy": "Kopieren", "copied": "Kopiert", "note": "Für neue Abonnent:innen. Nach 3 Monaten läuft das Abo weiter, außer du kündigst – jederzeit im Play Store unter Abos."}};
   var NOCODE = {"en": {"title": "1 month free", "lead": "Get CrewDreams on Google Play. Your first month is free, no card needed."}, "de": {"title": "1 Monat gratis", "lead": "Lade CrewDreams bei Google Play. Dein erster Monat ist gratis, ohne Karte."}};
   var steps = null;
   if (android) { var x = ANDROID[de ? 'de' : 'en'];
