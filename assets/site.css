@@ -243,5 +243,3 @@ footer .family b.cj { color: #F2B13C; }
 .contact p { margin: 6px 0 0; }
 .mail { font: 700 clamp(18px, 2.4vw, 22px)/1 var(--display); }
 
-
-@media (max-width:480px){.legal h1{font-size:31px}}
