@@ -144,9 +144,8 @@ footer .family b.cj { color: #F2B13C; }
 .tl em { font-style: normal; font-weight: 800; font-size: 13px; }
 
 /* How it works: each step shows its screen, cut off softly at the bottom (as on crewloops.com) */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-@media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 .step { background: var(--surface); border-radius: 22px; padding: 30px 24px 32px; overflow: hidden; }
 .step .n { font: 800 54px/1 var(--display); color: var(--accent); letter-spacing: -.03em; }
 .step h3 { margin: 16px 0 10px; font: 700 21px/1.25 var(--display); letter-spacing: -.015em; }
